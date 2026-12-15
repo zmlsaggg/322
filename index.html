@@ -30,7 +30,8 @@ const disciplines=[
 {name:'Баскетбол',icon:'🏀',desc:'Ротации, звёзды, плей-офф',teams:'5 игроков',cost:1.1,market:'Звёздная зависимость • средний темп'},
 {name:'Теннис',icon:'🎾',desc:'Одиночные матчи и личные контракты',teams:'1 игрок',cost:1.4,market:'Личные переговоры • короткий цикл'},
 {name:'MMA',icon:'🥊',desc:'Бойцы, менеджеры, промоушен',teams:'1 боец',cost:1.5,market:'Высокий риск • персональные сделки'},
-{name:'Волейбол',icon:'🏐',desc:'Клубы, связки, турнирная сетка',teams:'6 игроков',cost:.9,market:'Командная синергия • средний темп'},\n{name:'MOBA',icon:'🛡️',desc:'Лайны, герои, башни и командные драки',teams:'5 героев',cost:1.25,market:'Объекты • командные файты • макро'}];
+{name:'Волейбол',icon:'🏐',desc:'Клубы, связки, турнирная сетка',teams:'6 игроков',cost:.9,market:'Командная синергия • средний темп'},
+{name:'MOBA',icon:'🛡️',desc:'Лайны, герои, башни и командные драки',teams:'5 героев',cost:1.25,market:'Объекты • командные файты • макро'}];
 const names=['Марк «Север» Волков','Илья Кравец','Даниэль Морено','Томас Рид','Алексей Миронов','Ким Джун','Никита Орлов','Лука Бьянки','Сэмюэл Коул','Артур Вега'];
 const teamsSeed=[['Northbridge Wolves','🇬🇧',78000,64],['Neon Falcons','🌐',112000,72],['Red Harbor','🇩🇪',59000,51],['Eastside Union','🇵🇱',43000,44]];
 const state={cash:250000,rep:12,influence:3,week:1,discipline:1,selected:1,owned:[],agents:[],bets:[],feed:[],dealLog:[],upgrades:[],initialized:false};
@@ -231,7 +232,7 @@ function draw(){drawField();const k=type();
  actors.forEach(a=>{const col=a.team?'#ff6e79':'#85c9ff';pixel(a.x-6,a.y-9,12,10,'#e6c39b');pixel(a.x-8,a.y+1,16,15,col);pixel(a.x-7,a.y+15,5,8,'#20232c');pixel(a.x+2,a.y+15,5,8,'#20232c');if(k==='mma')pixel(a.x-12,a.y-4,24,5,'#e9b64d');});
  if(k==='football'||k==='volleyball'||k==='basketball'){pixel(ball.x-5,ball.y-5,10,10,k==='football'?'#f4f1dc':'#e9a44c');}
  }else{
- actors.forEach(a=>{if(!a.alive)return;const col=a.team?'#f26e79':'#79c5ff';pixel(a.x-8,a.y-9,16,18,col);pixel(a.x-5,a.y-13,10,5,'#d7c09a');pixel(a.x+(a.team?-13:3),a.y-2,12,4,'#c7cbd0');if(k==='moba'){pixel(a.x-11,a.y-17,22,3,'#222');pixel(a.x-11,a.y-17,22*a.hp/100,3,'#9bdf65');}}
+ actors.forEach(a=>{if(!a.alive)return;const col=a.team?'#f26e79':'#79c5ff';pixel(a.x-8,a.y-9,16,18,col);pixel(a.x-5,a.y-13,10,5,'#d7c09a');pixel(a.x+(a.team?-13:3),a.y-2,12,4,'#c7cbd0');if(k==='moba'){pixel(a.x-11,a.y-17,22,3,'#222');pixel(a.x-11,a.y-17,22*a.hp/100,3,'#9bdf65');}});
  if(k==='fps'){ctx.strokeStyle='#f4d47b';ctx.beginPath();ctx.moveTo(320,180);ctx.lineTo(actors.find(a=>a.team===1&&a.alive)?.x||500,actors.find(a=>a.team===1&&a.alive)?.y||180);ctx.stroke();}
  }
  if(k==='football'||k==='volleyball'||k==='basketball'){pixel(ball.x-4,ball.y-4,8,8,'#fff0c8');}
