@@ -15,22 +15,22 @@
 <main class="content">
 <section class="page active" id="overview"><div class="hero"><div><div class="eyebrow">НОВАЯ НЕДЕЛЯ • ВАШ ХОД</div><h2>ИГРАЙ НЕ В МАТЧ.<br>ИГРАЙ В СИСТЕМУ.</h2><p>Ты не спортсмен и не букмекер. Ты — посредник, который умеет читать людей, собирать альянсы и превращать хаос большого спорта в управляемый бизнес.</p><div class="actions"><button class="primary" id="nextWeek">Завершить неделю →</button><button id="quickDeal">Открыть переговоры</button></div></div><div class="pixel-art">🏟️ ▦ 🏙️</div></div>
 <div class="grid"><div class="card"><h3>АКТИВНЫЕ ВОЗМОЖНОСТИ</h3><div id="opportunities"></div></div><div class="card"><h3>ПОСЛЕДНИЕ СОБЫТИЯ</h3><div id="feed"></div></div><div class="card"><h3>ТВОЯ СЕТЬ</h3><div id="networkSummary"></div></div><div class="card"><h3>ПРОГРЕСС КАМПАНИИ</h3><div id="progress"></div></div></div></section>
-<section class="page" id="leagues"><div class="pagehead"><div><div class="eyebrow">ВЫБЕРИ СВОЮ АРЕНУ</div><h2>ДИСЦИПЛИНЫ</h2></div><span class="tag">6 ДОСТУПНО</span></div><div class="card"><p class="muted">У каждой дисциплины своя экономика, структура команд и характер рынка. Выбор меняет доступных персонажей и стоимость сделок.</p><div class="discipline" id="disciplines"></div><div class="actions"><button class="primary" id="applyDiscipline">Выбрать дисциплину</button></div></div><div class="card" style="margin-top:13px"><h3>ОСОБЕННОСТИ РЫНКА</h3><div id="disciplineInfo"></div></div></section>
+<section class="page" id="leagues"><div class="pagehead"><div><div class="eyebrow">ВЫБЕРИ СВОЮ АРЕНУ</div><h2>ДИСЦИПЛИНЫ</h2></div><span class="tag">7 ДОСТУПНО</span></div><div class="card"><p class="muted">У каждой дисциплины своя экономика, структура команд и характер рынка. Выбор меняет доступных персонажей и стоимость сделок.</p><div class="discipline" id="disciplines"></div><div class="actions"><button class="primary" id="applyDiscipline">Выбрать дисциплину</button></div></div><div class="card" style="margin-top:13px"><h3>ОСОБЕННОСТИ РЫНКА</h3><div id="disciplineInfo"></div></div></section>
 <section class="page" id="people"><div class="pagehead"><div><div class="eyebrow">ЛИЧНОСТИ • МОТИВАЦИЯ • ДОВЕРИЕ</div><h2>ПЕРЕГОВОРЫ</h2></div><span class="tag">КОНТАКТЫ</span></div><div class="grid"><div class="card"><h3>СВОБОДНЫЕ АГЕНТЫ</h3><div id="agents"></div></div><div class="card"><h3>КАК РАБОТАЮТ ПЕРЕГОВОРЫ</h3><p class="small">У каждого персонажа есть мотивация, лояльность и цена контракта. Убеждай их легальными внутриигровыми стимулами: бонусами, ролью в проекте и гарантиями. Решения персонажей не всегда предсказуемы.</p><div class="event">Совет: начинай с тех, кому важнее деньги или статус. Высокая репутация открывает более выгодные условия.</div><div id="dealLog"></div></div></div></section>
 <section class="page" id="teams"><div class="pagehead"><div><div class="eyebrow">ДОЛГОСРОЧНЫЕ АКТИВЫ</div><h2>КОМАНДЫ</h2></div><span class="tag">ПОРТФЕЛЬ</span></div><div class="grid" id="teamGrid"></div></section>
 <section class="page" id="markets"><div class="pagehead"><div><div class="eyebrow">АНАЛИТИКА • РИСК • КАПИТАЛ</div><h2>РЫНОК СТАВОК</h2></div><span class="tag gold">СИМУЛЯЦИЯ</span></div><div class="grid"><div class="card"><h3>РЫНОЧНАЯ ЛИНИЯ</h3><div id="marketLines"></div></div><div class="card"><h3>ПОРТФЕЛЬ</h3><div id="betPortfolio"></div><div class="field"><label>Размер виртуальной позиции</label><input id="betAmount" type="number" min="100" step="100" value="5000"></div><button class="primary" id="placeBet">Открыть позицию</button><p class="small">Ставки здесь — игровая абстракция без реальных денег и внешних букмекерских сервисов.</p></div></div></section>
 <section class="page" id="network"><div class="pagehead"><div><div class="eyebrow">РОСТ • КОНТАКТЫ • РЕПУТАЦИЯ</div><h2>СЕТЬ ВЛИЯНИЯ</h2></div></div><div class="grid"><div class="card"><h3>ИНФРАСТРУКТУРА</h3><div id="upgrades"></div></div><div class="card"><h3>ПОКАЗАТЕЛИ</h3><div id="networkStats"></div></div></div></section>
 <section class="page" id="ledger"><div class="pagehead"><div><div class="eyebrow">ВСЁ ОСТАВЛЯЕТ СЛЕД</div><h2>ЖУРНАЛ СОБЫТИЙ</h2></div><button id="resetGame" class="danger">Новая игра</button></div><div class="card" id="ledgerEntries"></div></section>
-</main></div><div class="footer">322 BACKROOM SIMULATOR • FICTIONAL WORLD • BUILD 0.2.0</div></div><div class="toast" id="toast"></div>
+</main></div><div class="footer">322 BACKROOM SIMULATOR • FICTIONAL WORLD • BUILD 0.4.0</div></div><div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const disciplines=[
 {name:'Футбол',icon:'⚽',desc:'Клубы, трансферы, длинный сезон',teams:'11 игроков',cost:1,market:'Медленный рынок • высокая инерция'},
-{name:'Киберспорт',icon:'🎮',desc:'Составы, турниры, замены',teams:'5 игроков',cost:1.2,market:'Быстрые турниры • высокая волатильность'},
+{name:'CS2 / FPS',icon:'🔫',desc:'Тактика раундов, ретейки и клатчи',teams:'5 игроков',cost:1.2,market:'Раунды • экономика • высокая волатильность'},
 {name:'Баскетбол',icon:'🏀',desc:'Ротации, звёзды, плей-офф',teams:'5 игроков',cost:1.1,market:'Звёздная зависимость • средний темп'},
 {name:'Теннис',icon:'🎾',desc:'Одиночные матчи и личные контракты',teams:'1 игрок',cost:1.4,market:'Личные переговоры • короткий цикл'},
 {name:'MMA',icon:'🥊',desc:'Бойцы, менеджеры, промоушен',teams:'1 боец',cost:1.5,market:'Высокий риск • персональные сделки'},
-{name:'Волейбол',icon:'🏐',desc:'Клубы, связки, турнирная сетка',teams:'6 игроков',cost:.9,market:'Командная синергия • средний темп'}];
+{name:'Волейбол',icon:'🏐',desc:'Клубы, связки, турнирная сетка',teams:'6 игроков',cost:.9,market:'Командная синергия • средний темп'},\n{name:'MOBA',icon:'🛡️',desc:'Лайны, герои, башни и командные драки',teams:'5 героев',cost:1.25,market:'Объекты • командные файты • макро'}];
 const names=['Марк «Север» Волков','Илья Кравец','Даниэль Морено','Томас Рид','Алексей Миронов','Ким Джун','Никита Орлов','Лука Бьянки','Сэмюэл Коул','Артур Вега'];
 const teamsSeed=[['Northbridge Wolves','🇬🇧',78000,64],['Neon Falcons','🌐',112000,72],['Red Harbor','🇩🇪',59000,51],['Eastside Union','🇵🇱',43000,44]];
 const state={cash:250000,rep:12,influence:3,week:1,discipline:1,selected:1,owned:[],agents:[],bets:[],feed:[],dealLog:[],upgrades:[],initialized:false};
@@ -185,6 +185,74 @@ window.render=function(){originalRender();renderCampaign();};
 const nextButton=$('#nextWeek'),oldClick=nextButton.onclick;
 nextButton.onclick=function(){oldClick.call(this);checkMilestones();if(!state.campaign.event&&state.week>state.campaign.lastEventWeek&&Math.random()<.88)makeEvent();else if(!state.campaign.event&&state.week%3===0)makeEvent();const r=state.rivals||[];r.forEach(x=>{x.power=Math.max(10,Math.min(100,x.power+Math.floor(Math.random()*7)-2));if(Math.random()<.22)x.relation=Math.max(-60,Math.min(60,x.relation+Math.floor(Math.random()*9)-4));});persist();render();};
 checkMilestones();render();persist();
+})();
+</script>
+
+
+<style>
+.match-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.8fr);gap:13px}
+.match-screen{background:#101820;border:2px solid #53633c;padding:8px;image-rendering:pixelated}
+#matchCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#18251e}
+.match-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.match-hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.match-hud>div{background:#20232c;padding:10px;text-align:center}
+.match-hud small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.match-log{height:170px;overflow:auto}
+.match-log .event{font-size:11px}
+.match-tactics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.match-tactics button{font-size:11px}
+@media(max-width:760px){.match-layout{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+const side=document.querySelector('.side'),content=document.querySelector('.content');
+const nav=document.createElement('button');nav.className='nav';nav.dataset.page='match';nav.innerHTML='<span class="ico">▣</span>Пиксельный матч';
+side.insertBefore(nav,document.querySelector('[data-page="ledger"]'));
+const page=document.createElement('section');page.className='page';page.id='match';
+page.innerHTML='<div class="pagehead"><div><div class="eyebrow">PIXEL ARENA • LIVE SIMULATION</div><h2>ЦЕНТР МАТЧЕЙ</h2></div><span class="tag good" id="matchType">ФУТБОЛ</span></div><div class="match-hud"><div><small>СЧЁТ</small><b id="matchScore">0 : 0</b></div><div><small>ВРЕМЯ</small><b id="matchClock">00:00</b></div><div><small>ТАКТИКА</small><b id="matchTactic">БАЛАНС</b></div></div><div class="match-layout"><div><div class="match-screen"><canvas id="matchCanvas" width="640" height="360"></canvas></div><div class="match-controls"><button class="primary" id="startMatch">▶ Начать матч</button><button id="pauseMatch">Ⅱ Пауза</button><button id="resetMatch">↻ Новый матч</button></div><div class="match-controls match-tactics" id="tactics"><button data-tactic="attack">⚔ Атаковать</button><button data-tactic="defend">🛡 Оборона</button><button data-tactic="press">⚡ Прессинг</button><button data-tactic="balanced">◈ Баланс</button></div></div><div class="card"><h3>СОБЫТИЯ МАТЧА</h3><div id="matchFeed" class="match-log"><div class="event">Выбери дисциплину и запусти матч.</div></div><h3 style="margin-top:16px">СОСТАВЫ</h3><div id="matchRoster" class="small"></div><div class="event" style="margin-top:14px">Тактика влияет на поведение команды и вероятность успешных игровых эпизодов. Матчи полностью симулируются внутри игры.</div></div></div>';
+content.append(page);
+function show(){document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));nav.classList.add('active');page.classList.add('active');renderMatch();}
+nav.onclick=show;
+let running=false,last=0,elapsed=0,raf=0,score=[0,0],tactic='balanced',events=[],actors=[],ball={x:320,y:180,vx:2,vy:1},round=0;
+const canvas=document.getElementById('matchCanvas'),ctx=canvas.getContext('2d');
+const type=()=>state.discipline===0?'football':state.discipline===1?'fps':state.discipline===6?'moba':state.discipline===2?'basketball':state.discipline===3?'tennis':state.discipline===4?'mma':'volleyball';
+const labels={football:'ФУТБОЛ',fps:'CS2 / FPS',moba:'MOBA',basketball:'БАСКЕТБОЛ',tennis:'ТЕННИС',mma:'MMA',volleyball:'ВОЛЕЙБОЛ'};
+function logEvent(s){events.unshift(s);events=events.slice(0,8);document.getElementById('matchFeed').innerHTML=events.map(x=>'<div class="event">'+x+'</div>').join('');}
+function setup(){running=false;elapsed=0;score=[0,0];round=0;tactic='balanced';const k=type();actors=[];const count=k==='football'?5:k==='fps'?5:k==='moba'?5:k==='basketball'?5:k==='volleyball'?6:1;for(let team=0;team<2;team++)for(let i=0;i<count;i++)actors.push({team,x:team===0?90+Math.random()*180:370+Math.random()*180,y:55+Math.random()*250,vx:0,vy:0,role:i,alive:true,hp:100,cd:Math.random()*2});ball={x:320,y:180,vx:2,vy:1};events=[];logEvent('Матч готов. '+labels[k]+'.');document.getElementById('matchType').textContent=labels[k];document.getElementById('matchScore').textContent='0 : 0';document.getElementById('matchClock').textContent='00:00';document.getElementById('matchTactic').textContent='БАЛАНС';document.getElementById('matchRoster').innerHTML=(state.teams||[]).slice(0,2).map((t,i)=>'<div class="row"><span>'+(i?'🔴 ':'🟢 ')+t.name+'</span><b>'+t.strength+'</b></div>').join('')||'Состав формируется';draw();}
+function pixel(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
+function drawField(){const k=type();ctx.clearRect(0,0,640,360);
+ if(k==='football'||k==='volleyball'){pixel(0,0,640,360,'#28613a');for(let y=0;y<360;y+=36)pixel(0,y,640,18,'#2d6a40');ctx.strokeStyle='#c8e0b0';ctx.lineWidth=3;ctx.strokeRect(18,18,604,324);ctx.beginPath();ctx.moveTo(320,18);ctx.lineTo(320,342);ctx.stroke();ctx.beginPath();ctx.arc(320,180,48,0,Math.PI*2);ctx.stroke();ctx.strokeRect(18,110,65,140);ctx.strokeRect(557,110,65,140);if(k==='volleyball'){ctx.strokeStyle='#f4e6b5';ctx.beginPath();ctx.moveTo(320,20);ctx.lineTo(320,340);ctx.stroke();}}
+ else if(k==='fps'){pixel(0,0,640,360,'#55534a');for(let x=0;x<640;x+=64)for(let y=0;y<360;y+=64)pixel(x+2,y+2,58,58,'#626052');pixel(255,35,130,80,'#353a39');pixel(255,245,130,80,'#353a39');pixel(40,140,110,75,'#454940');pixel(490,140,110,75,'#454940');pixel(290,155,60,50,'#8a8064');}
+ else if(k==='moba'){pixel(0,0,640,360,'#294a36');for(let i=0;i<6;i++){pixel(i*120,0,2,360,'#35583d');pixel(0,i*72,640,2,'#35583d');}ctx.strokeStyle='#a18a62';ctx.lineWidth=28;ctx.beginPath();ctx.moveTo(45,315);ctx.lineTo(320,180);ctx.lineTo(595,45);ctx.stroke();pixel(18,292,42,42,'#72b7ff');pixel(580,22,42,42,'#ff7777');for(let i=0;i<3;i++){pixel(105+i*12,278-i*9,13,13,'#6da9e8');pixel(520-i*12,80+i*9,13,13,'#ed7777');}}
+ else{pixel(0,0,640,360,k==='basketball'?'#9b653b':k==='tennis'?'#477e53':'#473a42');ctx.strokeStyle='#f4e4c4';ctx.lineWidth=3;ctx.strokeRect(25,20,590,320);ctx.beginPath();ctx.moveTo(320,20);ctx.lineTo(320,340);ctx.stroke();if(k==='basketball'){ctx.beginPath();ctx.arc(320,180,60,0,Math.PI*2);ctx.stroke();}}
+}
+function draw(){drawField();const k=type();
+ if(k==='football'||k==='volleyball'||k==='basketball'||k==='tennis'||k==='mma'){
+ actors.forEach(a=>{const col=a.team?'#ff6e79':'#85c9ff';pixel(a.x-6,a.y-9,12,10,'#e6c39b');pixel(a.x-8,a.y+1,16,15,col);pixel(a.x-7,a.y+15,5,8,'#20232c');pixel(a.x+2,a.y+15,5,8,'#20232c');if(k==='mma')pixel(a.x-12,a.y-4,24,5,'#e9b64d');});
+ if(k==='football'||k==='volleyball'||k==='basketball'){pixel(ball.x-5,ball.y-5,10,10,k==='football'?'#f4f1dc':'#e9a44c');}
+ }else{
+ actors.forEach(a=>{if(!a.alive)return;const col=a.team?'#f26e79':'#79c5ff';pixel(a.x-8,a.y-9,16,18,col);pixel(a.x-5,a.y-13,10,5,'#d7c09a');pixel(a.x+(a.team?-13:3),a.y-2,12,4,'#c7cbd0');if(k==='moba'){pixel(a.x-11,a.y-17,22,3,'#222');pixel(a.x-11,a.y-17,22*a.hp/100,3,'#9bdf65');}}
+ if(k==='fps'){ctx.strokeStyle='#f4d47b';ctx.beginPath();ctx.moveTo(320,180);ctx.lineTo(actors.find(a=>a.team===1&&a.alive)?.x||500,actors.find(a=>a.team===1&&a.alive)?.y||180);ctx.stroke();}
+ }
+ if(k==='football'||k==='volleyball'||k==='basketball'){pixel(ball.x-4,ball.y-4,8,8,'#fff0c8');}
+ ctx.fillStyle='#f4f1e9';ctx.font='12px monospace';ctx.fillText(k==='football'?'PIXEL FOOTBALL':k==='fps'?'PIXEL FPS ARENA':k==='moba'?'PIXEL MOBA LANE':'PIXEL MATCH',12,15);
+}
+function tick(ts){if(!running)return;const dt=Math.min(.05,(ts-last)/1000||.016);last=ts;elapsed+=dt;
+ const k=type();actors.forEach(a=>{if(!a.alive)return;const targetX=k==='football'?ball.x+(a.team?-24:24):a.team?470:170;const targetY=k==='football'?ball.y+(a.role-2)*18:70+a.role*48;a.x+=(targetX-a.x)*dt*(.5+Math.random()*.4);a.y+=(targetY-a.y)*dt*(.5+Math.random()*.4);a.x=Math.max(15,Math.min(625,a.x));a.y=Math.max(25,Math.min(335,a.y));});
+ if(k==='football'||k==='volleyball'||k==='basketball'){ball.x+=ball.vx*60*dt;ball.y+=ball.vy*60*dt;if(ball.y<25||ball.y>335)ball.vy*=-1;if(ball.x<25||ball.x>615){const team=ball.x>615?0:1;score[team]++;ball.x=320;ball.y=180;ball.vx=(Math.random()>.5?1:-1)*2;logEvent(team?'Гости забивают!':'Хозяева забивают!');}}
+ if(k==='fps'||k==='moba'){actors.forEach(a=>{a.cd-=dt;if(a.cd<=0){a.cd=1+Math.random()*2;const enemy=actors.find(x=>x.team!==a.team&&x.alive);if(enemy&&Math.random()<(.28+(tactic==='attack'?.13:0))){enemy.hp-=k==='fps'?45:24;if(enemy.hp<=0){enemy.alive=false;score[a.team]++;logEvent(k==='fps'?'Игрок выбыл — '+(a.team?'красные':'синие')+' забирают фраг.':'Герой повержен. Команда получает преимущество.');}}}});}
+ if(Math.floor(elapsed)%15===0&&Math.floor(elapsed)>0&&Math.floor(elapsed)!==round){round=Math.floor(elapsed);if(k==='moba'){score[0]+=Math.random()>.5?1:0;score[1]+=Math.random()>.5?1:0;logEvent('Волна крипов столкнулась на линии.');}}
+ document.getElementById('matchScore').textContent=score[0]+' : '+score[1];document.getElementById('matchClock').textContent='00:'+String(Math.min(59,Math.floor(elapsed*5))).padStart(2,'0');draw();
+ if(elapsed>=60){running=false;logEvent('Матч завершён. Итоговый счёт '+score.join(' : ')+'.');return;}raf=requestAnimationFrame(tick);
+}
+document.getElementById('startMatch').onclick=()=>{if(!running){running=true;last=performance.now();raf=requestAnimationFrame(tick);logEvent('Матч начался. Тактика: '+tactic+'.');}};
+document.getElementById('pauseMatch').onclick=()=>{running=false;cancelAnimationFrame(raf);logEvent('Матч поставлен на паузу.');};
+document.getElementById('resetMatch').onclick=setup;
+document.querySelectorAll('[data-tactic]').forEach(b=>b.onclick=()=>{tactic=b.dataset.tactic;document.getElementById('matchTactic').textContent=({attack:'АТАКА',defend:'ОБОРОНА',press:'ПРЕССИНГ',balanced:'БАЛАНС'})[tactic];logEvent('Тактика изменена: '+tactic+'.');});
+const originalRender=window.render;
+window.render=function(){originalRender();if(document.getElementById('match')?.classList.contains('active'))renderMatch();};
+function renderMatch(){if(!canvas)return;document.getElementById('matchType').textContent=labels[type()];setup();}
+setup();
 })();
 </script>
 
