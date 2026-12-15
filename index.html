@@ -111,4 +111,81 @@ if(state.initialized){ensure();render();}
 })();
 </script>
 
+
+<style>
+/* 0.3 responsive game shell */
+:root{--ui-scale:1}
+html{font-size:clamp(12px,1vw,15px)}
+body{overflow-x:hidden}
+.shell{width:min(100%,1600px);padding:clamp(10px,2vw,28px)}
+.top{flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;max-width:680px}
+.stat{min-width:0}
+.stat b{font-size:clamp(13px,1.35vw,18px)}
+.layout{grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:clamp(10px,1.4vw,20px)}
+.content,.page{min-width:0}
+.card,.hero{min-width:0}
+.campaign-panel{margin-top:14px;border:1px solid #53633c;background:linear-gradient(120deg,#20291f,#191b23);padding:clamp(13px,2vw,20px)}
+.campaign-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.campaign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.campaign-objective{background:#242832;border:1px solid #3b414d;padding:12px;min-width:0}
+.campaign-objective.done{border-color:#657d42}
+.campaign-objective b{display:block;margin-bottom:7px}
+.campaign-objective small{color:var(--muted);line-height:1.5}
+.event-choice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #343744}
+.event-choice:last-child{border:0}
+.event-choice button{flex-shrink:0}
+.event-banner{border-left:3px solid var(--gold);background:#29272a;padding:14px;margin-top:12px}
+.event-banner h3{margin:0 0 8px;color:var(--gold)}
+.action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.action-tile{background:#222630;border:1px solid #3b414d;padding:13px;text-align:left;min-width:0}
+.action-tile b{display:block;margin-bottom:6px;color:var(--lime)}
+.action-tile small{color:var(--muted);line-height:1.5}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:3px;scrollbar-width:thin}.side .label{display:none}.nav{white-space:nowrap;flex:0 0 auto;width:auto}.top{align-items:flex-start;flex-direction:column}.stats{width:100%;max-width:none}.hero{grid-template-columns:1fr}.pixel-art{min-height:90px}}
+@media(max-width:620px){.shell{padding:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:8px}.grid,.extra-grid{grid-template-columns:1fr}.campaign-grid{grid-template-columns:1fr}.action-grid{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.brand h1{font-size:clamp(11px,3vw,15px)}.hero{padding:15px}.hero h2{font-size:clamp(13px,4vw,18px)}.side{margin:0 -2px;padding:7px}.nav{padding:11px 9px;font-size:12px}.event-choice{align-items:flex-start;flex-direction:column}.event-choice button{width:100%}}
+</style>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const persist=()=>{try{localStorage.setItem('322-save',JSON.stringify(state));}catch(e){}};
+const eventPool=[
+ {title:'Утечка из раздевалки',text:'В сети появились слухи о конфликте внутри одного из клубов. Пресса ждёт твоей реакции.',choices:[['Публично поддержать клуб','Потратить $9,000 · +3 репутации',s=>{s.cash-=9000;s.rep=Math.min(100,s.rep+3)}],['Провести внутреннюю проверку','Потратить $5,000 · +2 влияния',s=>{s.cash-=5000;s.influence+=2}],['Не вмешиваться','Сохранить деньги · риск репутации',s=>{s.rep=Math.max(0,s.rep-1)}]]},
+ {title:'Новый талант на горизонте',text:'Скаут предлагает перспективного специалиста. Сделка может усилить сеть, но потребует вложений.',choices:[['Подписать за $14,000','Новый агент и +2 влияния',s=>{s.cash-=14000;s.influence+=2;s.agents.push({id:Math.max(0,...s.agents.map(a=>a.id))+1,name:'Элиас Норт',role:'Молодой аналитик',emoji:'🧩',price:14000,loyalty:68,ambition:82,motivation:'Развитие',signed:true,team:0})}],['Оплатить разведданные','Потратить $4,000 · +2 репутации',s=>{s.cash-=4000;s.rep=Math.min(100,s.rep+2)}],['Отложить решение','Ничего не тратить',s=>{}]]},
+ {title:'Конкурент расширяется',text:'Один из соперников переманивает контакты и претендует на новые активы.',choices:[['Ответить кампанией','Потратить $12,000 · ослабить соперника',s=>{s.cash-=12000;const r=s.rivals?.[Math.floor(Math.random()*s.rivals.length)];if(r){r.power=Math.max(10,r.power-8);r.relation=Math.min(60,r.relation+4)}}],['Заключить перемирие','Потратить $7,000 · улучшить отношения',s=>{s.cash-=7000;const r=s.rivals?.[Math.floor(Math.random()*s.rivals.length)];if(r)r.relation=Math.min(60,r.relation+10)}],['Сосредоточиться на своих активах','+1 репутация',s=>{s.rep=Math.min(100,s.rep+1)}]]},
+ {title:'Внезапный интерес спонсора',text:'Региональный бренд готов профинансировать развитие, если агентство покажет стабильность.',choices:[['Запустить совместную кампанию','Потратить $10,000 · +$24,000 и +2 репутации',s=>{s.cash+=14000;s.rep=Math.min(100,s.rep+2)}],['Потребовать аванс','Получить $8,000 · -1 репутация',s=>{s.cash+=8000;s.rep=Math.max(0,s.rep-1)}],['Отказаться','Сохранить независимость · +1 влияние',s=>{s.influence++}]]},
+ {title:'Проблемная неделя',text:'Непредвиденные расходы затронули инфраструктуру. Нужно решить, как распределить бюджет.',choices:[['Оплатить ремонт','Потратить $11,000 · +4 морали всем клубам',s=>{s.cash-=11000;s.teams.forEach(t=>t.morale=Math.min(100,t.morale+4))}],['Сократить расходы','Сэкономить · -5 морали клубам',s=>{s.teams.forEach(t=>t.morale=Math.max(20,t.morale-5))}],['Перераспределить персонал','Потратить $3,000 · +2 силы лучшему клубу',s=>{s.cash-=3000;const t=s.teams.slice().sort((a,b)=>b.strength-a.strength)[0];if(t)t.strength=Math.min(95,t.strength+2)}]]},
+ {title:'Медиа-возможность',text:'Популярный канал предлагает большое интервью. Это шанс повысить узнаваемость, но слова будут обсуждать.',choices:[['Дать интервью','+5 репутации · +1 влияние',s=>{s.rep=Math.min(100,s.rep+5);s.influence++}],['Купить рекламный слот','Потратить $8,000 · +3 репутации',s=>{s.cash-=8000;s.rep=Math.min(100,s.rep+3)}],['Остаться в тени','+2 влияния',s=>{s.influence+=2}]]}
+];
+const milestones=[
+ {id:'contacts',title:'Собрать команду',desc:'Подпиши 2 агентов',goal:s=>s.agents.filter(a=>a.signed).length>=2,reward:'$20,000 и +3 репутации',pay:s=>{s.cash+=20000;s.rep=Math.min(100,s.rep+3)}},
+ {id:'assets',title:'Первый актив',desc:'Приобрети 1 клуб',goal:s=>s.owned.length>=1,reward:'$25,000 и +3 влияния',pay:s=>{s.cash+=25000;s.influence+=3}},
+ {id:'sponsor',title:'Деловая репутация',desc:'Подпиши 1 спонсорский контракт',goal:s=>(s.sponsors||[]).length>=1,reward:'$30,000 и +4 репутации',pay:s=>{s.cash+=30000;s.rep=Math.min(100,s.rep+4)}},
+ {id:'season',title:'Дойти до финала',desc:'Сыграй все 6 туров сезона',goal:s=>(s.season?.round||0)>=6,reward:'$45,000 и +5 влияния',pay:s=>{s.cash+=45000;s.influence+=5}},
+ {id:'network',title:'Сеть федерального уровня',desc:'Достигни 50 влияния',goal:s=>s.influence>=50,reward:'$80,000 и +8 репутации',pay:s=>{s.cash+=80000;s.rep=Math.min(100,s.rep+8)}}
+];
+state.campaign=state.campaign||{completed:[],event:null,lastEventWeek:0,actions:0};
+function makeEvent(){const e=eventPool[Math.floor(Math.random()*eventPool.length)];state.campaign.event={title:e.title,text:e.text,choices:e.choices.map((c,i)=>({label:c[0],detail:c[1],id:i})),poolIndex:eventPool.indexOf(e)};state.campaign.lastEventWeek=state.week;}
+function resolveEvent(id){const ev=state.campaign.event;if(!ev)return;const choice=eventPool[ev.poolIndex]?.choices[id];if(!choice)return;const costText=ev.choices[id].detail;if((id===0&&ev.poolIndex===0&&state.cash<9000)||(ev.poolIndex===1&&id===0&&state.cash<14000)||(ev.poolIndex===2&&id===0&&state.cash<12000)||(ev.poolIndex===2&&id===1&&state.cash<7000)||(ev.poolIndex===3&&id===0&&state.cash<10000)||(ev.poolIndex===3&&id===1&&state.cash<8000)||(ev.poolIndex===4&&id===0&&state.cash<11000)||(ev.poolIndex===4&&id===2&&state.cash<3000)||(ev.poolIndex===5&&id===1&&state.cash<8000)){toast('Недостаточно средств для этого решения');return;}choice[2](state);log('Событие «'+ev.title+'»: '+choice[0]+'.');state.campaign.event=null;state.campaign.actions++;persist();render();}
+function renderCampaign(){
+ const host=$('#overview');if(!host)return;
+ let panel=$('#campaignPanel');if(!panel){panel=document.createElement('div');panel.id='campaignPanel';panel.className='campaign-panel';host.append(panel);}
+ const completed=state.campaign.completed;
+ const objectives=milestones.filter(m=>!completed.includes(m.id)).slice(0,3);
+ panel.innerHTML='<div class="campaign-head"><div><div class="eyebrow">ДОЛГАЯ ИГРА • ЦЕЛИ И СОБЫТИЯ</div><h3 style="margin:0;color:var(--lime)">КАРЬЕРНАЯ КАМПАНИЯ</h3></div><span class="tag good">'+completed.length+'/'+milestones.length+' ЭТАПОВ ЗАКРЫТО</span></div><div class="campaign-grid">'+objectives.map(m=>'<div class="campaign-objective"><b>'+m.title+'</b><small>'+m.desc+'</small><div class="small" style="margin-top:8px">Награда: '+m.reward+'</div></div>').join('')+'</div>'+
+ (state.campaign.event?'<div class="event-banner"><h3>⚡ СЛУЧАЙНОЕ СОБЫТИЕ: '+state.campaign.event.title+'</h3><div class="small">'+state.campaign.event.text+'</div>'+state.campaign.event.choices.map((c,i)=>'<div class="event-choice"><div><b>'+c.label+'</b><div class="small">'+c.detail+'</div></div><button data-event-choice="'+i+'">Выбрать</button></div>').join('')+'</div>':'<div class="event-banner"><h3>Событие недели разрешено</h3><div class="small">Следующее событие появится после завершения недели. Между тем развивай активы, команду и связи.</div></div>')+
+ '<div class="action-grid"><button class="action-tile" id="campaignScout"><b>🔎 Экспедиция за контактами</b><small>$6,000 · шанс найти агента и получить влияние</small></button><button class="action-tile" id="campaignPR"><b>📡 Медиа-кампания</b><small>$9,000 · репутация и новые возможности</small></button><button class="action-tile" id="campaignProject"><b>🏗️ Запустить проект</b><small>$18,000 · накопительный рост бизнеса</small></button></div>';
+ panel.querySelectorAll('[data-event-choice]').forEach(b=>b.onclick=()=>resolveEvent(+b.dataset.eventChoice));
+ $('#campaignScout').onclick=()=>{if(state.cash<6000){toast('Нужно $6,000');return;}state.cash-=6000;state.influence+=2;const candidates=state.agents.filter(a=>!a.signed);if(candidates.length){const a=candidates[Math.floor(Math.random()*candidates.length)];a.loyalty=Math.min(100,a.loyalty+8);a.price=Math.max(5000,a.price-1500);log('Скаут нашёл подход к '+a.name+': цена контракта снижена.');}else{state.rep=Math.min(100,state.rep+2);log('Экспедиция расширила сеть контактов.');}state.campaign.actions++;persist();render();};
+ $('#campaignPR').onclick=()=>{if(state.cash<9000){toast('Нужно $9,000');return;}state.cash-=9000;state.rep=Math.min(100,state.rep+4);state.influence++;log('Медиа-кампания укрепила публичный образ агентства.');state.campaign.actions++;persist();render();};
+ $('#campaignProject').onclick=()=>{if(state.cash<18000){toast('Нужно $18,000');return;}state.cash-=18000;state.influence+=3;state.rep=Math.min(100,state.rep+2);state.teams.forEach(t=>{if(t.owned)t.strength=Math.min(95,t.strength+1)});log('Запущен инфраструктурный проект: активы и влияние выросли.');state.campaign.actions++;persist();render();};
+}
+function checkMilestones(){for(const m of milestones){if(!state.campaign.completed.includes(m.id)&&m.goal(state)){state.campaign.completed.push(m.id);m.pay(state);log('ЦЕЛЬ ВЫПОЛНЕНА: '+m.title+'. Награда: '+m.reward+'.');}}}
+const originalRender=window.render;
+window.render=function(){originalRender();renderCampaign();};
+const nextButton=$('#nextWeek'),oldClick=nextButton.onclick;
+nextButton.onclick=function(){oldClick.call(this);checkMilestones();if(!state.campaign.event&&state.week>state.campaign.lastEventWeek&&Math.random()<.88)makeEvent();else if(!state.campaign.event&&state.week%3===0)makeEvent();const r=state.rivals||[];r.forEach(x=>{x.power=Math.max(10,Math.min(100,x.power+Math.floor(Math.random()*7)-2));if(Math.random()<.22)x.relation=Math.max(-60,Math.min(60,x.relation+Math.floor(Math.random()*9)-4));});persist();render();};
+checkMilestones();render();persist();
+})();
+</script>
+
 </body></html>
