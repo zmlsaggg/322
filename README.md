@@ -1,23 +1,27 @@
 # 322 — Backroom
 
-A browser-based pixel-art management/tycoon prototype about the fictional business around competitive sports.
+A browser-based pixel-art sports-business management game set in a fictional competitive scene.
 
-## Play locally
-Open `index.html` in a browser. No build step, dependencies, API keys, or backend are required.
+## Run
+Open `index.html` in a modern browser. No build step, dependencies, API keys, or backend are required.
 
-## GitHub Pages
-The repository includes a Pages workflow. Enable **Settings → Pages → Build and deployment → GitHub Actions** once. Pushes to `main` then publish automatically.
+## Deploy
+The repository includes a GitHub Actions workflow for GitHub Pages. Enable **Settings → Pages → Build and deployment → GitHub Actions** once. Pushes to `main` publish the static site.
 
-## Prototype systems
+## Build 0.2.0
 - Six selectable sports disciplines.
-- Generated agents with individual motivations, ambition, loyalty, and contract prices.
-- Negotiations and recruitment with probabilistic outcomes.
-- Club acquisition and portfolio management.
-- Fictional betting-market positions, resolved at the end of each week.
-- Network upgrades, reputation, influence, event log, and local save.
+- Negotiable agents with individual motivations, loyalty, ambition, and contract prices.
+- Club acquisition and a growing asset portfolio.
+- Six-round league season with a generated home/away fixture list, match simulation, standings, form and season champion.
+- Player/roster influence on match strength, club morale, and training-centre upgrades.
+- Rival syndicates with relationship scores and diplomatic meetings.
+- Sponsor contracts with reputation requirements and recurring income.
+- Weekly operating statement covering sponsorship, club revenue, wages, and maintenance.
+- Fictional virtual market positions, reputation, influence, event journal, and local saves.
 - Responsive dark pixel-inspired management interface.
 
-All betting and match manipulation mechanics are fictional abstractions for a single-player management game. There are no real-money wagers, real sporting events, external bookmaker integrations, or instructions for manipulating actual competitions.
+## Game boundaries
+All sports, clubs, characters, negotiations, and market systems are fictional. Market positions use virtual in-game currency only; there are no real-money wagers, real sporting events, external bookmaker integrations, or instructions for manipulating actual competitions.
 
-## Current scope
-Build 0.1.0 is a playable vertical-slice prototype. It uses deterministic seeded rosters with randomized attributes and localStorage saves. Later iterations can add deeper match simulation, richer pixel art, expanded sports-specific rules, story events, rival syndicates, and balancing.
+## Save data
+Campaign data is stored in the browser's `localStorage`. It stays in that browser profile and is not synced between devices. Use the in-game save control; the game also writes a save when the page is closed.
