@@ -271,4 +271,75 @@ setup();if(window.renderSeasonPage)window.renderSeasonPage();
 })();
 </script>
 
+
+<style>
+.player-hub{margin-top:14px}.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player-club{background:#20232c;border:1px solid #343744;padding:12px;min-width:0}.player-club h4{margin:0 0 8px;color:var(--lime)}.player-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #343744}.player-row:last-child{border:0}.player-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.player-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.player-actions button{font-size:10px;padding:7px}.player-rating{color:var(--gold);font-weight:700}.player-market-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.player-market-top select{background:#111319;color:var(--text);border:1px solid var(--line);padding:9px}
+@media(max-width:650px){.player-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+const pools={
+0:['Kylian Mbappé','Vinícius Júnior','Jude Bellingham','Erling Haaland','Kevin De Bruyne','Mohamed Salah','Bukayo Saka','Lamine Yamal','Pedri','Harry Kane','Jamal Musiala','Florian Wirtz','Rodri','Declan Rice','Cole Palmer','Phil Foden','Virgil van Dijk','William Saliba','Federico Valverde','Lautaro Martínez','Antoine Griezmann','Robert Lewandowski','Raphinha','Son Heung-min','Bruno Fernandes','Martin Ødegaard','Victor Osimhen','Khvicha Kvaratskhelia','Thibaut Courtois','Alisson Becker','Ederson','Jan Oblak','Bernardo Silva','Julián Álvarez','Rafael Leão','Nico Williams','Alexis Mac Allister','Trent Alexander-Arnold','Ronald Araújo','Paulo Dybala'],
+1:['s1mple','b1t','Aleksib','iM','jL','ZywOo','apEX','ropz','mezii','flameZ','NiKo','m0NESY','huNter-','malbsMd','Snax','donk','sh1ro','zont1x','magixx','chopper','frozen','broky','karrigan','rain','Twistzz','EliGE','YEKINDAR','KSCERATO','yuurih','Jimpphat','torzsi','xertioN','Spinx','NertZ','device','stavn','jabbi','cadiaN','XANTARES','woxic'],
+2:['Nikola Jokić','Luka Dončić','Shai Gilgeous-Alexander','Giannis Antetokounmpo','Jayson Tatum','Stephen Curry','LeBron James','Kevin Durant','Joel Embiid','Anthony Edwards','Victor Wembanyama','Jalen Brunson','Devin Booker','Kawhi Leonard','Tyrese Haliburton','Ja Morant','Donovan Mitchell','Jaylen Brown','Anthony Davis','Damian Lillard','Trae Young','Paolo Banchero','Chet Holmgren','Kyrie Irving','Jimmy Butler','Bam Adebayo','De’Aaron Fox','Zion Williamson','Karl-Anthony Towns','Jamal Murray','Jrue Holiday','Klay Thompson','Rudy Gobert','Pascal Siakam','LaMelo Ball','Darius Garland','Jaren Jackson Jr.','Franz Wagner','Scottie Barnes','DeMar DeRozan'],
+3:['Jannik Sinner','Carlos Alcaraz','Novak Djokovic','Daniil Medvedev','Alexander Zverev','Taylor Fritz','Casper Ruud','Holger Rune','Andrey Rublev','Stefanos Tsitsipas','Hubert Hurkacz','Alex de Minaur','Grigor Dimitrov','Ben Shelton','Jack Draper','Frances Tiafoe','Iga Świątek','Aryna Sabalenka','Coco Gauff','Elena Rybakina','Jessica Pegula','Qinwen Zheng','Jasmine Paolini','Ons Jabeur','Naomi Osaka','Madison Keys','Barbora Krejčíková','Mirra Andreeva','Daria Kasatkina','Emma Raducanu','Maria Sakkari','Markéta Vondroušová','Karolína Muchová','Victoria Azarenka','Leylah Fernandez','Beatriz Haddad Maia','Donna Vekić','Elina Svitolina','Diana Shnaider','Katie Boulter'],
+4:['Alex Pereira','Jon Jones','Islam Makhachev','Ilia Topuria','Tom Aspinall','Alexandre Pantoja','Dricus du Plessis','Sean O’Malley','Merab Dvalishvili','Leon Edwards','Kamaru Usman','Israel Adesanya','Max Holloway','Charles Oliveira','Justin Gaethje','Dustin Poirier','Alexander Volkanovski','Arman Tsarukyan','Belal Muhammad','Shavkat Rakhmonov','Jiri Prochazka','Magomed Ankalaev','Ciryl Gane','Stipe Miocic','Valentina Shevchenko','Zhang Weili','Alexa Grasso','Rose Namajunas','Manon Fiorot','Tatiana Suarez','Kayla Harrison','Amanda Nunes','Petr Yan','Robert Whittaker','Paulo Costa','Joaquin Buckley','Brandon Moreno','Deiveson Figueiredo','Sean Strickland','Derrick Lewis'],
+5:['Wilfredo León','Earvin Ngapeth','Simone Giannelli','Aleksandar Atanasijević','Robertlandy Simón','Yuji Nishida','Tijana Bošković','Paola Egonu','Gabi Guimarães','Zhu Ting','Jordan Larson','Karch Kiraly','Matt Anderson','Micah Christenson','Erik Shoji','Srecko Lisinac','Ivan Zaytsev','Osmany Juantorena','Bruno Rezende','Wallace de Souza','Nimir Abdel-Aziz','Tsvetan Sokolov','Michał Kubiak','Bartosz Kurek','Benjamin Toniutti','Antoine Brizard','Maja Ognjenović','Monica De Gennaro','Myriam Sylla','Kelsey Robinson','Andrea Drews','Kim Yeon-koung','Jordan Thompson','Isabelle Haak','Paola Ogechi Egonu','Eda Erdem','Haleigh Washington','Foluke Akinradewo','Tijana Malešević','Brankica Mihajlović'],
+6:['Faker','Keria','Oner','Gumayusi','Zeus','Chovy','Canyon','Ruler','Kiin','Lehends','Caps','BrokenBlade','Hans sama','Mikyx','Yike','ShowMaker','Canyon','Aiming','BeryL','Deft','Yatoro','Collapse','Miposhka','Larl','Mira','Nisha','33','Ame','XinQ','NothingToSay','Cr1t-','Sneyking','Quinn','Malr1ne','skiter','ATF','Saksa','Topson','Miracle-','SumaiL']
+};
+const roles={
+0:['Вратарь','Защитник','Полузащитник','Нападающий'],
+1:['IGL','AWPer','Rifler','Entry','Support'],
+2:['Разыгрывающий','Атакующий защитник','Лёгкий форвард','Тяжёлый форвард','Центровой'],
+3:['Одиночный разряд','Подача','Приём','Базовая линия'],
+4:['Полусредний вес','Лёгкий вес','Полутяжёлый вес','Тяжёлый вес'],
+5:['Связующий','Доигровщик','Диагональный','Центральный блокирующий','Либеро'],
+6:['Carry','Mid','Offlane','Position 4','Position 5']
+};
+const roleFor=(i,d)=>roles[d][i%roles[d].length];
+const host=document.createElement('section');host.className='card player-hub';host.innerHTML='<div class="pagehead"><div><div class="eyebrow">РОСТЕРЫ • ТРАНСФЕРЫ • РАЗВИТИЕ</div><h2>БАЗА ИГРОКОВ</h2></div><span class="tag good" id="playerCount">40 ИГРОКОВ</span></div><div id="playerHub"></div>';
+document.getElementById('teams').append(host);
+function persist(){try{localStorage.setItem('322-save',JSON.stringify(state));}catch(e){}}
+function initializePlayers(force=false){
+ if(!force&&state.players&&state.playerDiscipline===state.discipline)return;
+ const names=pools[state.discipline]||pools[1];
+ state.players=names.map((name,i)=>({id:i,name,role:roleFor(i,state.discipline),team:i%8,rating:rand(68,96),potential:rand(72,99),age:rand(19,33),value:rand(500000,9500000),salary:rand(1200,8500),morale:rand(55,90),stamina:rand(65,100),form:rand(-4,8),injury:0,appearances:0,goals:0,contract:rand(12,48)}));
+ state.freePlayers=names.slice(-8).map((name,i)=>({id:1000+i,name,role:roleFor(i,state.discipline),team:-1,rating:rand(65,82),potential:rand(78,98),age:rand(18,25),value:rand(80000,450000),salary:rand(500,1800),morale:70,stamina:100,form:0,injury:0,appearances:0,goals:0,contract:0}));
+ state.playerDiscipline=state.discipline;
+ state.teams.forEach(t=>{t.strength=calcStrength(t.id);});
+}
+function calcStrength(teamId){const squad=(state.players||[]).filter(p=>p.team===teamId);return squad.length?Math.round(squad.reduce((n,p)=>n+p.rating+p.form*.4,0)/squad.length):55;}
+function fmtPlayer(p){return '<div class="player-row"><div><b>'+p.name+'</b><small>'+p.role+' · '+p.age+' лет · мораль '+p.morale+' · выносливость '+p.stamina+(p.injury?' · травма '+p.injury+' нед.':'')+'</small><small>Потенциал '+p.potential+' · контракт '+p.contract+' нед. · зарплата '+money(p.salary)+'/нед.</small></div><div style="text-align:right"><span class="player-rating">'+p.rating+(p.form>=0?' +':' ')+p.form+'</span><small>'+money(p.value)+'</small>'+(p.team===-1?'<button data-sign-player="'+p.id+'">Подписать</button>':'<button data-transfer-player="'+p.id+'">Трансфер</button>')+'</div></div>';}
+function renderHub(){
+ initializePlayers();
+ const selector='<div class="player-market-top"><span class="small">Трансферы доступны только для клубов в твоём портфеле. Игроки развиваются, устают и могут получать травмы.</span><select id="playerTarget">'+state.teams.filter(t=>t.owned).map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join('')+'</select></div>';
+ const clubs=state.teams.map(t=>{const squad=state.players.filter(p=>p.team===t.id);return '<details class="player-club" '+(t.owned?'open':'')+'><summary><h4 style="display:inline">'+t.name+'</h4> <span class="tag">'+squad.length+' игроков</span> <span class="player-rating">'+calcStrength(t.id)+'/100</span></summary>'+squad.map(fmtPlayer).join('')+(t.owned?'<div class="player-actions"><button data-train-team="'+t.id+'">Тренировочный сбор · $4,000</button><button data-recover-team="'+t.id+'">Восстановление · $2,000</button></div>':'')+'</details>';}).join('');
+ const free=(state.freePlayers||[]).map(fmtPlayer).join('');
+ document.getElementById('playerCount').textContent=state.players.length+' ИГРОКОВ';
+ document.getElementById('playerHub').innerHTML=selector+'<div class="player-grid">'+clubs+'</div><h3 style="margin-top:18px">СВОБОДНЫЕ АГЕНТЫ</h3>'+free;
+ document.querySelectorAll('[data-transfer-player]').forEach(b=>b.onclick=()=>transfer(+b.dataset.transferPlayer));
+ document.querySelectorAll('[data-sign-player]').forEach(b=>b.onclick=()=>signFree(+b.dataset.signPlayer));
+ document.querySelectorAll('[data-train-team]').forEach(b=>b.onclick=()=>train(+b.dataset.trainTeam));
+ document.querySelectorAll('[data-recover-team]').forEach(b=>b.onclick=()=>recover(+b.dataset.recoverTeam));
+}
+function transfer(id){const p=state.players.find(x=>x.id===id);const target=Number(document.getElementById('playerTarget')?.value);const club=state.teams[target];if(!p||!club||!club.owned){toast('Сначала приобрети клуб');return;}if(p.team===target){toast('Игрок уже в этом клубе');return;}const fee=Math.round(p.value*(1.08+Math.random()*.25));if(state.cash<fee){toast('Не хватает на трансфер: '+money(fee));return;}state.cash-=fee;p.team=target;p.morale=Math.min(100,p.morale+8);p.contract=36;p.salary=Math.round(p.salary*1.12);club.strength=calcStrength(target);log('Трансфер: '+p.name+' перешёл в '+club.name+' за '+money(fee)+'.');persist();render();}
+function signFree(id){const p=state.freePlayers.find(x=>x.id===id);const target=Number(document.getElementById('playerTarget')?.value);const club=state.teams[target];if(!p||!club||!club.owned){toast('Нужен собственный клуб');return;}if(state.cash<p.value){toast('Не хватает на подписание');return;}state.cash-=p.value;p.team=target;p.contract=24;state.players.push(p);state.freePlayers=state.freePlayers.filter(x=>x.id!==id);club.strength=calcStrength(target);log('Подписан свободный игрок '+p.name+' в '+club.name+'.');persist();render();}
+function train(id){const club=state.teams[id],squad=state.players.filter(p=>p.team===id);if(!club||state.cash<4000){toast('Нужно $4,000');return;}state.cash-=4000;squad.forEach(p=>{p.stamina=Math.max(30,p.stamina-12);p.form=Math.min(12,p.form+2);if(p.rating<p.potential&&Math.random()<.48)p.rating++;});club.strength=calcStrength(id);log('Тренировочный сбор '+club.name+': рост формы и навыков, усталость увеличилась.');persist();render();}
+function recover(id){const club=state.teams[id],squad=state.players.filter(p=>p.team===id);if(!club||state.cash<2000){toast('Нужно $2,000');return;}state.cash-=2000;squad.forEach(p=>{p.stamina=Math.min(100,p.stamina+30);p.morale=Math.min(100,p.morale+4);});log(club.name+' провёл восстановительную неделю.');persist();render();}
+function advancePlayers(){
+ initializePlayers();
+ state.players.forEach(p=>{p.contract=Math.max(0,p.contract-1);p.stamina=Math.min(100,p.stamina+rand(5,13));p.form=Math.max(-10,Math.min(12,p.form+rand(-2,2)));if(p.injury>0)p.injury--;else if(p.stamina<35&&Math.random()<.13){p.injury=rand(1,3);log('Травма: '+p.name+' пропустит '+p.injury+' нед.');}if(p.contract===0&&p.team>=0){p.team=-1;state.freePlayers.push(p);log(p.name+' стал свободным агентом — контракт истёк.');}});
+ state.teams.forEach(t=>{t.strength=calcStrength(t.id);});
+ state.freePlayers=state.freePlayers.slice(0,40);
+}
+const oldRender=window.render;
+window.render=function(){oldRender();renderHub();};
+const disciplineButton=document.getElementById('applyDiscipline'),oldDiscipline=disciplineButton.onclick;
+disciplineButton.onclick=function(){oldDiscipline.call(this);initializePlayers(true);persist();render();};
+const next=document.getElementById('nextWeek'),oldNext=next.onclick;
+next.onclick=function(){oldNext.call(this);advancePlayers();persist();render();};
+initializePlayers();
+renderHub();
+})();
+</script>
 </body></html>
